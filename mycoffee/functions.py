@@ -308,15 +308,21 @@ def load_method_params(method_name: str) -> Dict[str, Union[str, int, float]]:
     return method_params
 
 
-def show_list(title: str, items: Dict[str, dict], description_key: str) -> None:
-    """Show a sorted list of items."""
+def show_list(title: str, items: Dict[str, dict], key: str) -> None:
+    """
+    Show a sorted list of items.
+    
+    :param title: title displayed above the list
+    :param items: mapping containing the items to display
+    :param key: key used to retrieve each item's description
+    """
     print(title + " list:\n")
     for i, item in enumerate(sorted(items), 1):
         print(
             METHODS_LIST_TEMPLATE.format(
                 index=i,
                 item=item,
-                data=items[item][description_key]))
+                data=items[item][key]))
 
 
 def show_methods_list() -> None:
