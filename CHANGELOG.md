@@ -5,11 +5,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `show_list` function
 ### Changed
 - `Python 3.14` added to `test.yml`
 - `Python 3.15` added to `test.yml`
 - `mycoffee_info` function renamed to `print_mycoffee_info`
 - `print_mycoffee_info` function modified
+- `show_methods_list` function modified
+- `show_coffee_units_list` function modified
+- `show_water_units_list` function modified
+- `show_temperature_units_list` function modified
 - CLI arguments modified
 - CLI functions modified
 - Test system modified
