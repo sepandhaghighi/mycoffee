@@ -308,48 +308,35 @@ def load_method_params(method_name: str) -> Dict[str, Union[str, int, float]]:
     return method_params
 
 
-def show_methods_list() -> None:
-    """Show methods list."""
-    print("Methods list:\n")
-    for i, method in enumerate(sorted(METHODS_MAP), 1):
+def show_list(title: str, items: Dict[str, dict], description_key: str) -> None:
+    """Show a sorted list of items."""
+    print(title + " list:\n")
+    for i, item in enumerate(sorted(items), 1):
         print(
             METHODS_LIST_TEMPLATE.format(
                 index=i,
-                item=method,
-                data=METHODS_MAP[method]['message']))
+                item=item,
+                data=items[item][description_key]))
+
+
+def show_methods_list() -> None:
+    """Show methods list."""
+    show_list("Methods", METHODS_MAP, "message")
 
 
 def show_coffee_units_list() -> None:
     """Show coffee units list."""
-    print("Coffee units list:\n")
-    for i, unit in enumerate(sorted(COFFEE_UNITS_MAP), 1):
-        print(
-            METHODS_LIST_TEMPLATE.format(
-                index=i,
-                item=unit,
-                data=COFFEE_UNITS_MAP[unit]['name']))
+    show_list("Coffee units", COFFEE_UNITS_MAP, "name")
 
 
 def show_water_units_list() -> None:
     """Show water units list."""
-    print("Water units list:\n")
-    for i, unit in enumerate(sorted(WATER_UNITS_MAP), 1):
-        print(
-            METHODS_LIST_TEMPLATE.format(
-                index=i,
-                item=unit,
-                data=WATER_UNITS_MAP[unit]['name']))
+    show_list("Water units", WATER_UNITS_MAP, "name")
 
 
 def show_temperature_units_list() -> None:
     """Show temperature units list."""
-    print("Temperature units list:\n")
-    for i, unit in enumerate(sorted(TEMPERATURE_UNITS_MAP), 1):
-        print(
-            METHODS_LIST_TEMPLATE.format(
-                index=i,
-                item=unit,
-                data=TEMPERATURE_UNITS_MAP[unit]['name']))
+    show_list("Temperature units", TEMPERATURE_UNITS_MAP, "name")
 
 
 def load_params(args: argparse.Namespace) -> Dict[str, Union[str, int, float]]:
