@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 ### Added
 - `show_list` function
+- `prepare_result_for_saving` function
 ### Changed
 - `Python 3.14` added to `test.yml`
 - `Python 3.15` added to `test.yml`
@@ -16,6 +17,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `show_coffee_units_list` function modified
 - `show_water_units_list` function modified
 - `show_temperature_units_list` function modified
+- `save_result_json` function modified
+- `save_result_yaml` function modified
 - CLI arguments modified
 - CLI functions modified
 - Test system modified
