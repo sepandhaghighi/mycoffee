@@ -195,10 +195,7 @@ def save_result_json(params: Dict[str, Union[str, int, float, dict]],
     :param file_path: file path
     :param ignore_warnings: ignore warnings flag
     """
-    result = params.copy()
-    result["mycoffee_version"] = MY_COFFEE_VERSION
-    if ignore_warnings:
-        result["warnings"] = []
+    result = prepare_result_for_saving(params, ignore_warnings)
     with open(file_path, "w") as file:
         json.dump(result, file)
 
