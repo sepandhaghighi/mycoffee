@@ -170,6 +170,22 @@ def save_result_text(params: Dict[str, Union[str, int, float, dict]],
         file.write(result)
 
 
+def prepare_result_for_saving(
+        params: Dict[str, Union[str, int, float, dict]],
+        ignore_warnings: bool = False) -> Dict[str, Union[str, int, float, dict]]:
+    """
+    Prepare result parameters for saving.
+    
+    :param params: parameters
+    :param ignore_warnings: ignore warnings flag
+    """
+    result = params.copy()
+    result["mycoffee_version"] = MY_COFFEE_VERSION
+    if ignore_warnings:
+        result["warnings"] = []
+    return result
+
+
 def save_result_json(params: Dict[str, Union[str, int, float, dict]],
                      file_path: str, ignore_warnings: bool = False) -> None:
     """
@@ -179,10 +195,7 @@ def save_result_json(params: Dict[str, Union[str, int, float, dict]],
     :param file_path: file path
     :param ignore_warnings: ignore warnings flag
     """
-    result = params.copy()
-    result["mycoffee_version"] = MY_COFFEE_VERSION
-    if ignore_warnings:
-        result["warnings"] = []
+    result = prepare_result_for_saving(params, ignore_warnings)
     with open(file_path, "w") as file:
         json.dump(result, file)
 
@@ -196,10 +209,7 @@ def save_result_yaml(params: Dict[str, Union[str, int, float, dict]],
     :param file_path: file path
     :param ignore_warnings: ignore warnings flag
     """
-    result = params.copy()
-    result["mycoffee_version"] = MY_COFFEE_VERSION
-    if ignore_warnings:
-        result["warnings"] = []
+    result = prepare_result_for_saving(params, ignore_warnings)
     with open(file_path, "w") as file:
         yaml.safe_dump(result, file, default_flow_style=False)
 
