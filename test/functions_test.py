@@ -741,6 +741,17 @@ False
 False
 >>> check_temperature_limits(method=result_params["method"], temperature=result_params["temperature"]["value"], temperature_unit=result_params["temperature"]["unit"])
 True
+>>> pour_over = load_method_params("pour-over")
+>>> pour_over.update(method="pour-over", coffee=15, water=240, water_ratio=16)
+>>> [get_result(dict(pour_over, mode=mode))["warnings"] for mode in MODES_LIST]
+[[], [], []]
+>>> espresso = load_method_params("espresso")
+>>> espresso.update(method="espresso", mode="ratio", coffee=18, water=46, digits=1)
+>>> result_params = get_result(espresso)
+>>> result_params["ratio"]
+0.4
+>>> result_params["warnings"]
+['The ratio is not within the recommended range. For `espresso`, the ratio can be anywhere between `2/5` and `2/3`']
 >>> chemex_params = load_method_params("chemex")
 >>> chemex_params == {'message': 'Chemex method', 'water': 240, 'coffee': 16, 'cups': 1, 'coffee_ratio': 1, 'water_ratio': 15, 'digits': 3, 'coffee_unit': 'g', 'water_unit': 'g', 'grind': 670, 'temperature':94, "temperature_unit": "C", "mode":"water-to-coffee"}
 True
