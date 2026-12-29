@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `show_temperature_units_list` function modified
 - `save_result_json` function modified
 - `save_result_yaml` function modified
+- Brew warnings now use values before display rounding
 - CLI arguments modified
 - CLI functions modified
 - Test system modified

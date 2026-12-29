@@ -604,9 +604,9 @@ def get_result_by_water(params: Dict[str, Union[str, int, float]],
         del result_params[item]
     result_params["coffee"]["total"] = result_params["cups"] * result_params["coffee"]["cup"]
     result_params["strength"] = get_brew_strength(ratio=result_params["ratio"])
+    result_params["warnings"] = get_warnings(result_params)
     if enable_filter:
         result_params = filter_params(result_params)
-    result_params["warnings"] = get_warnings(result_params)
     result_params["date"] = get_date_now()
     return result_params
 
@@ -648,9 +648,9 @@ def get_result_by_coffee(params: Dict[str, Union[str, int, float]],
         del result_params[item]
     result_params["water"]["total"] = result_params["cups"] * result_params["water"]["cup"]
     result_params["strength"] = get_brew_strength(ratio=result_params["ratio"])
+    result_params["warnings"] = get_warnings(result_params)
     if enable_filter:
         result_params = filter_params(result_params)
-    result_params["warnings"] = get_warnings(result_params)
     result_params["date"] = get_date_now()
     return result_params
 
@@ -692,9 +692,9 @@ def get_result_by_coffee_and_water(params: Dict[str, Union[str, int, float]],
     for item in ["temperature_unit", "water_ratio", "coffee_ratio", "coffee_unit", "water_unit"]:
         del result_params[item]
     result_params["strength"] = get_brew_strength(ratio=result_params["ratio"])
+    result_params["warnings"] = get_warnings(result_params)
     if enable_filter:
         result_params = filter_params(result_params)
-    result_params["warnings"] = get_warnings(result_params)
     result_params["date"] = get_date_now()
     return result_params
 
