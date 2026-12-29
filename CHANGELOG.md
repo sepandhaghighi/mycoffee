@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Dependencies structure modified
 - Build system modified
 - `Python 3.7` support dropped
+- Preserve fractional grams when converting coffee beans (`cb`) to weight
 ## [2.1] - 2025-10-08
 ### Added
 - 2 new methods

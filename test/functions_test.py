@@ -19,6 +19,12 @@ True
 122
 >>> convert_coffee(122, "cb")
 921
+>>> round(convert_coffee(100, "cb", reverse=True), 3)
+13.25
+>>> round(calculate_water(1 / 15, 100, "g", "cb"), 3)
+198.75
+>>> round(calculate_ratio(100, 212, "cb", "g"), 4)
+0.0625
 >>> convert_water(1, "g")
 1
 >>> convert_water(1, "kg")

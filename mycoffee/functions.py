@@ -502,7 +502,7 @@ def convert_coffee(coffee: float, unit: str, reverse: bool = False) -> Union[flo
     if reverse:
         rate = 1 / rate
     coffee = coffee * rate
-    if unit == "cb":
+    if unit == "cb" and not reverse:
         coffee = math.ceil(coffee)
     return coffee
 
